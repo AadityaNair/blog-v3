@@ -1,8 +1,11 @@
 <script is:inline>
   (function() {
     const theme = localStorage.getItem('theme');
-    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    }
+    const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const root = document.documentElement;
+
+    root.classList.toggle('dark', isDark);
+    root.style.backgroundColor = isDark ? '#101828' : '#fff';
+    root.style.colorScheme = isDark ? 'dark' : 'light';
   })();
 </script>

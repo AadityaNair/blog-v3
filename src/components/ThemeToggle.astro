@@ -36,6 +36,8 @@
 
   document.getElementById('theme-toggle').addEventListener('click', () => {
     var isDark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.backgroundColor = isDark ? '#101828' : '#fff';
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
     updateFavicon(isDark);
   });
